@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurriForge - AI Curriculum Designer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="glass-container">
+        <header>
+            <h1>CurriAgility</h1>
+            <p>Smart Curriculum Planning System</p>
+        </header>
+
+        <main>
+            <section id="input-section">
+                <div class="input-group">
+                    <label for="topic">Course Topic</label>
+                    <input type="text" id="topic" placeholder="e.g. wrapper, Python for Data Science" required>
+                </div>
+                
+                <div class="row">
+                    <div class="input-group">
+                        <label for="level">Level</label>
+                        <select id="level">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="duration">Duration</label>
+                        <input type="text" id="duration" placeholder="e.g. 4 weeks">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="context">Additional Context (Optional)</label>
+                    <textarea id="context" placeholder="Target audience, specific goals, etc."></textarea>
+                </div>
+
+                <button id="generate-btn" onclick="generateCourse()">
+                    <span class="btn-text">Generate Curriculum</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </section>
+
+            <section id="results-section" class="hidden">
+                <h2 id="course-title"></h2>
+                <p id="course-description"></p>
+                
+                <div id="learning-outcomes">
+                    <h3>Learning Outcomes</h3>
+                    <ul id="outcomes-list"></ul>
+                </div>
+
+                <div id="modules-container">
+                    <!-- Modules will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
